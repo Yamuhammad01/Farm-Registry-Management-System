@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FarmRegistry.Maui.Pages.FarmersPage">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Button Text="Load Farmers" Command="{Binding LoadFarmersCommand}" />
+        <Button Text="Add Farmer" Command="{Binding AddFarmerCommand}" />
+
+        <CollectionView ItemsSource="{Binding Farmers}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="5" BackgroundColor="#f2f2f2">
+                        <VerticalStackLayout>
+                             <Label Text="{Binding FirstName}" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="{Binding LastName}" />
+                            <Label Text="{Binding NIN}" />
+                            <Label Text="{Binding BVN}" />
+                            <Label Text="{Binding PhoneNumber}" />
+                            <Label Text="{Binding Gender}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

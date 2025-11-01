@@ -1,0 +1,6 @@
+@FarmRegistry.Api_HostAddress = http://localhost:5209
+
+GET {{FarmRegistry.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
