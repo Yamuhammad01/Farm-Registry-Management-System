@@ -17,6 +17,17 @@
             <ShellContent ContentTemplate="{DataTemplate pages:RegisterPage}" />
         </Tab>
     </FlyoutItem>
+    <FlyoutItem Title="Farmers Management" Icon="users.png">
+        <Tab Title="Farmers">
+            <ShellContent ContentTemplate="{DataTemplate pages:FarmersPage}" />
+        </Tab>
+        <Tab Title="Add Farmer">
+            <ShellContent ContentTemplate="{DataTemplate pages:RegisterPage}" />
+        </Tab>
+        <Tab Title="Add Farmer">
+            <ShellContent ContentTemplate="{DataTemplate pages:FarmersPage}" />
+        </Tab>
+    </FlyoutItem>
 
     <ShellContent Title="Farmers" ContentTemplate="{DataTemplate pages:FarmersPage}" />
     <ShellContent Title="AboutPage" ContentTemplate="{DataTemplate pages:AboutPage}" />

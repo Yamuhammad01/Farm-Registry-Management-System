@@ -18,8 +18,24 @@ namespace FarmRegistry.Core.Services
             _context = context;
         }
 
-        public async Task<List<Farmers>> GetAllAsync() =>
-            await _context.Farmers.AsNoTracking().ToListAsync();
+        // get all farmers
+        public async Task<List<GetFarmerDto>> GetAllAsync()
+        {
+            var farmer = await _context.Farmers
+                .Select(f => new GetFarmerDto
+                {
+                    FirstName = f.FirstName,
+                    LastName = f.LastName,
+                    NIN = f.NIN,
+                    BVN = f.BVN,
+                    Gender = f.Gender,
+                    PhoneNumber = f.PhoneNumber
+                })
+                .ToListAsync();
+            return farmer;
+        }
+
+       
 
         public async Task AddAsync(AddFarmerDto request)
         {

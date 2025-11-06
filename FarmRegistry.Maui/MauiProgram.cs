@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using FarmRegistry.Maui.Pages;
+using FarmRegistry.Maui.Services;
 
 namespace FarmRegistry.Maui
 {
@@ -26,6 +27,7 @@ namespace FarmRegistry.Maui
 
 
             builder.Services.AddScoped<FarmerService>();
+            builder.Services.AddScoped<AlertService>();
 
             builder.Services.AddTransient<RegisterViewModel>();
             builder.Services.AddTransient<RegisterPage>();

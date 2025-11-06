@@ -1,27 +1,224 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="FarmRegistry.Maui.Pages.FarmersPage">
+             x:Class="FarmRegistry.Maui.Pages.FarmersPage"
+             xmlns:viewmodels="clr-namespace:FarmRegistry.Maui.ViewModels"
+             Title="Farmers">
 
-    <VerticalStackLayout Padding="20" Spacing="15">
-        <Button Text="Load Farmers" Command="{Binding LoadFarmersCommand}" />
-        <Button Text="Add Farmer" Command="{Binding AddFarmerCommand}" />
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Color Definitions -->
+            <Color x:Key="Primary">#2563EB</Color>
+            <Color x:Key="PrimaryDark">#1E40AF</Color>
+            <Color x:Key="Surface">#FFFFFF</Color>
+            <Color x:Key="Background">#F9FAFB</Color>
+            <Color x:Key="Border">#E5E7EB</Color>
+            <Color x:Key="TextPrimary">#111827</Color>
+            <Color x:Key="TextSecondary">#6B7280</Color>
+            <Color x:Key="HeaderBg">#F3F4F6</Color>
+        </ResourceDictionary>
+    </ContentPage.Resources>
 
-        <CollectionView ItemsSource="{Binding Farmers}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Frame Padding="10" Margin="5" BackgroundColor="#f2f2f2">
-                        <VerticalStackLayout>
-                             <Label Text="{Binding FirstName}" FontAttributes="Bold" FontSize="16"/>
-                            <Label Text="{Binding LastName}" />
-                            <Label Text="{Binding NIN}" />
-                            <Label Text="{Binding BVN}" />
-                            <Label Text="{Binding PhoneNumber}" />
-                            <Label Text="{Binding Gender}" />
-                        </VerticalStackLayout>
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </VerticalStackLayout>
+    <Grid BackgroundColor="{StaticResource Background}">
+        <!-- Loading Overlay -->
+        <BoxView 
+            IsVisible="{Binding IsBusy}"
+            BackgroundColor="Black"
+            Opacity="0.3"
+            ZIndex="999" />
+
+        <ActivityIndicator 
+            IsVisible="{Binding IsBusy}" 
+            IsRunning="{Binding IsBusy}"
+            Color="{StaticResource Primary}"
+            WidthRequest="50"
+            HeightRequest="50"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            ZIndex="1000" />
+
+        <!-- Main Content -->
+        <Grid RowDefinitions="Auto,*,Auto" Padding="16">
+
+            <!-- Header Section -->
+            <Border 
+                Grid.Row="0"
+                BackgroundColor="{StaticResource Surface}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1"
+                Padding="16"
+                Margin="0,0,0,12"
+                StrokeShape="RoundRectangle 8">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label 
+                            Text="Farmers Registry"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource TextPrimary}" />
+                        <Label 
+                            Text="{Binding Farmers.Count, StringFormat='Total: {0} farmers'}"
+                            FontSize="14"
+                            TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+
+                    <Button 
+                        Grid.Column="1"
+                        Text="Reload"
+                        Command="{Binding LoadFarmersCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        CornerRadius="6"
+                        Padding="20,10"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Farmers List -->
+            <Border 
+                Grid.Row="1"
+                BackgroundColor="{StaticResource Surface}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 8">
+                <Grid RowDefinitions="Auto,*">
+
+                    <!-- Table Header -->
+                    <Grid 
+                        Grid.Row="0"
+                        ColumnDefinitions="1.5*,1.5*,1.2*,1.2*,0.8*,1.3*"
+                        Padding="16,12"
+                        BackgroundColor="{StaticResource HeaderBg}"
+                        ColumnSpacing="8">
+                        <Label 
+                            Grid.Column="0"
+                            Text="First Name" 
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+                        <Label 
+                            Grid.Column="1"
+                            Text="Last Name"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+                        <Label 
+                            Grid.Column="2"
+                            Text="NIN"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+                        <Label 
+                            Grid.Column="3"
+                            Text="BVN"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+                        <Label 
+                            Grid.Column="4"
+                            Text="Gender"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+                        <Label 
+                            Grid.Column="5"
+                            Text="Phone Number"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+                    </Grid>
+
+                    <!-- Collection View -->
+                    <CollectionView 
+                        Grid.Row="1"
+                        ItemsSource="{Binding Farmers}"
+                        SelectionMode="None">
+
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout 
+                                Padding="40"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                Spacing="12">
+                                <Label 
+                                    Text="📋"
+                                    FontSize="48"
+                                    HorizontalOptions="Center" />
+                                <Label 
+                                    Text="No farmers found"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    HorizontalOptions="Center"
+                                    TextColor="{StaticResource TextPrimary}" />
+                                <Label 
+                                    Text="Click reload to fetch farmers data"
+                                    FontSize="14"
+                                    HorizontalOptions="Center"
+                                    TextColor="{StaticResource TextSecondary}" />
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid 
+                                    ColumnDefinitions="1.5*,1.5*,1.2*,1.2*,0.8*,1.3*"
+                                    Padding="16,12"
+                                    ColumnSpacing="8">
+
+                                    <BoxView 
+                                        Grid.ColumnSpan="6"
+                                        HeightRequest="1"
+                                        Color="{StaticResource Border}"
+                                        VerticalOptions="End" />
+
+                                    <Label 
+                                        Grid.Column="0"
+                                        Text="{Binding FirstName}" 
+                                        FontSize="14"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center"
+                                        LineBreakMode="TailTruncation" />
+                                    <Label 
+                                        Grid.Column="1"
+                                        Text="{Binding LastName}"
+                                        FontSize="14"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center"
+                                        LineBreakMode="TailTruncation" />
+                                    <Label 
+                                        Grid.Column="2"
+                                        Text="{Binding NIN}"
+                                        FontSize="14"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center"
+                                        LineBreakMode="TailTruncation" />
+                                    <Label 
+                                        Grid.Column="3"
+                                        Text="{Binding BVN}"
+                                        FontSize="14"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center"
+                                        LineBreakMode="TailTruncation" />
+                                    <Label 
+                                        Grid.Column="4"
+                                        Text="{Binding Gender}"
+                                        FontSize="14"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center"
+                                        LineBreakMode="TailTruncation" />
+                                    <Label 
+                                        Grid.Column="5"
+                                        Text="{Binding PhoneNumber}"
+                                        FontSize="14"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center"
+                                        LineBreakMode="TailTruncation" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
 </ContentPage>
