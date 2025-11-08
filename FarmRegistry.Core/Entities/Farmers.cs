@@ -10,24 +10,20 @@ namespace FarmRegistry.Core.Entities
     {
         public int Id { get; set; }
         public string FirstName { get; set; }
-        //public string MiddleName { get; set; } = string.Empty;
+        public string MiddleName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
         public string NIN { get; set; } = string.Empty;
         public string BVN { get; set; } = string.Empty;
-        //public DateTime DateTime { get; set; } = DateTime.MinValue;
+        public DateTime DateTime { get; set; } = DateTime.MinValue;
         public string Gender { get; set; } = string.Empty;
+        public DateTime? DateOfBirth { get; set; }
         public string PhoneNumber { get; set; } = string.Empty;
-        
-        /*
         public string Email { get; set; } = string.Empty;
-        public string PhoneNumber { get; set; } = string.Empty;
         public string OtherPhoneNumber { get; set; } = string.Empty;
         public string Address { get; set; } = string.Empty;
         public string State { get; set; } = string.Empty;
         public string LGA { get; set; } = string.Empty;
         public string Ward { get; set; } = string.Empty;
-       
-       
         public string IdCardNumber { get; set; } = string.Empty;
         public string NextOfKin { get; set; } = string.Empty;
         public string NextOfKinPhoneNumber { get; set; } = string.Empty;
@@ -37,6 +33,6 @@ namespace FarmRegistry.Core.Entities
         public string FingerPrintPath { get; set; } = string.Empty;
         public string FingerPrintPath2 { get; set; } = string.Empty;
         public string IDCardImagePath { get; set; } = string.Empty;
-        */
+        
     }
 }

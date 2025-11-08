@@ -12,5 +12,10 @@ namespace FarmRegistry.Maui.Services
         {
             await Application.Current.MainPage.DisplayAlert(title, message, "OK");
         }
+        public async Task<bool> ShowConfirmAsync(string title, string message, string acceptButton = "Yes", string cancelButton = "No")
+        {
+            return await Application.Current.MainPage.DisplayAlert(title, message, acceptButton, cancelButton);
+        }
+
     }
 }

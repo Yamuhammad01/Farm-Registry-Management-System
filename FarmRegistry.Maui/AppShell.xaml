@@ -22,5 +22,6 @@
 
     <ShellContent Title="Farmers" ContentTemplate="{DataTemplate pages:FarmersPage}" />
     <ShellContent Title="AboutPage" ContentTemplate="{DataTemplate pages:AboutPage}" />
+    <ShellContent Title="AboutPage" ContentTemplate="{DataTemplate pages:FarmerInfoPage}" />
 
 </Shell>

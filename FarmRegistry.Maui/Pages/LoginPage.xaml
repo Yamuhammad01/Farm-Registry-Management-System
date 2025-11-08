@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FarmRegistry.Maui.Pages.LoginPage"
+             xmlns:viewmodels="clr-namespace:FarmRegistry.Maui.ViewModels"
+             x:DataType="viewmodels:LoginViewModel"
+             Title="LoginPage">
+
+    <Grid>
+        <!-- Background Image with blur effect -->
+        <Image 
+            Source="farm_field.jpg"
+            Aspect="AspectFill"/>
+
+        <!-- Gradient overlay -->
+        <BoxView>
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#AA2D5016" Offset="0.0" />
+                    <GradientStop Color="#DD2D5016" Offset="1.0" />
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <!-- Content -->
+        <ScrollView>
+            <Grid 
+                RowDefinitions="Auto,*,Auto" 
+                ColumnDefinitions="Auto,*,Auto" 
+                RowSpacing="20" 
+                VerticalOptions="Center">
+
+                <VerticalStackLayout 
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Spacing="25"
+                    Padding="0"
+                    WidthRequest="400"
+                    HorizontalOptions="Center">
+
+                    <!-- Logo Section -->
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Frame 
+                            BackgroundColor="White"
+                            CornerRadius="50"
+                            WidthRequest="100"
+                            HeightRequest="100"
+                            HasShadow="True"
+                            Padding="0">
+                            <Image
+                                Source="app_logo.png"
+                                Aspect="AspectFit" />
+                        </Frame>
+
+                        <Label
+                            Text="AgriTrack"
+                            FontSize="36"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            HorizontalOptions="Center" />
+
+                        <Label
+                            Text="Farm Registry Management"
+                            FontSize="16"
+                            TextColor="White"
+                            Opacity="0.9"
+                            HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+
+                    <!-- Login Card -->
+                    <Frame
+                        BackgroundColor="White"
+                        CornerRadius="20"
+                        Padding="30"
+                        HasShadow="True">
+
+                        <VerticalStackLayout Spacing="20">
+                            <Label
+                                Text="Welcome Back!"
+                                FontSize="24"
+                                FontAttributes="Bold"
+                                TextColor="#2D5016"
+                                HorizontalOptions="Center" />
+
+                            <Label
+                                Text="Sign in to continue"
+                                FontSize="14"
+                                TextColor="#7F8C8D"
+                                HorizontalOptions="Center"
+                                Margin="0,0,0,10" />
+
+                            <!-- Username Entry -->
+                            <VerticalStackLayout Spacing="8">
+                                <Label 
+                                    Text="Username / Email" 
+                                    FontSize="14" 
+                                    TextColor="#2D5016"
+                                    FontAttributes="Bold"/>
+                                <Frame 
+                                    BorderColor="#6B8E23"
+                                    CornerRadius="10"
+                                    Padding="0"
+                                    HasShadow="False">
+                                    <Entry
+                                        Placeholder="Enter your email"
+                                        Keyboard="Email"
+                                        Text="{Binding Username}"
+                                        FontSize="16"
+                                        Margin="10,5" />
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <!-- Password Entry -->
+                            <VerticalStackLayout Spacing="8">
+                                <Label 
+                                    Text="Password" 
+                                    FontSize="14" 
+                                    TextColor="#2D5016"
+                                    FontAttributes="Bold"/>
+                                <Frame 
+                                    BorderColor="#6B8E23"
+                                    CornerRadius="10"
+                                    Padding="0"
+                                    HasShadow="False">
+                                    <Entry
+                                        Placeholder="Enter your password"
+                                        IsPassword="True"
+                                        Text="{Binding Password}"
+                                        FontSize="16"
+                                        Margin="10,5" />
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <!-- Login Button -->
+                            <Button
+                                Text="Sign In"
+                                Command="{Binding LoginCommand}"
+                                BackgroundColor="#6B8E23"
+                                TextColor="White"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                CornerRadius="12"
+                                HeightRequest="55"
+                                Margin="0,10,0,0" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

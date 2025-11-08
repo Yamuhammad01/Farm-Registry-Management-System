@@ -38,6 +38,9 @@ namespace FarmRegistry.Maui
             builder.Services.AddTransient<EditFarmerPage>();
             builder.Services.AddTransient<EditFarmerViewModel>();
 
+            builder.Services.AddTransient<LoginPage>();
+            builder.Services.AddTransient<LoginViewModel>();
+
             Routing.RegisterRoute(nameof(EditFarmerPage), typeof(EditFarmerPage));
 
             // Global exception handler
