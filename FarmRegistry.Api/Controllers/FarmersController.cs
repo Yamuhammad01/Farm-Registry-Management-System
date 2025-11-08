@@ -29,4 +29,18 @@ public class FarmersController : ControllerBase
         var farmers = await _farmerService.GetAllAsync();
         return Ok(farmers);
     }
+    // update farmers details
+    [HttpPut("update")]
+    public async Task<IActionResult> UpdateFarmer([FromBody] UpdateFarmerDto dto)
+    {
+        if (dto == null)
+            return BadRequest("Farmer data is required.");
+       
+        var result = await _farmerService.UpdateFarmerAsync(dto);
+
+        if (!result)
+            return NotFound("Farmer not found.");
+
+        return Ok("Farmer details updated successfully.");
+    }
 }

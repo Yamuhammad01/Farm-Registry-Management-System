@@ -35,6 +35,10 @@ namespace FarmRegistry.Maui
             builder.Services.AddScoped<FarmersViewModel>();
             builder.Services.AddScoped<FarmersPage>();
 
+            builder.Services.AddTransient<EditFarmerPage>();
+            builder.Services.AddTransient<EditFarmerViewModel>();
+
+            Routing.RegisterRoute(nameof(EditFarmerPage), typeof(EditFarmerPage));
 
             // Global exception handler
             AppDomain.CurrentDomain.UnhandledException += (sender, e) =>

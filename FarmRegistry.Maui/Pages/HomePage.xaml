@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FarmRegistry.Maui.Pages.HomePage"
+             Title="HomePage">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Colors -->
+            <Color x:Key="PrimaryGreen">#2D5016</Color>
+            <Color x:Key="AccentGreen">#6B8E23</Color>
+            <Color x:Key="LightGreen">#9ACD32</Color>
+            <Color x:Key="BackgroundLight">#F5F7FA</Color>
+            <Color x:Key="CardBackground">#FFFFFF</Color>
+            <Color x:Key="TextPrimary">#2C3E50</Color>
+            <Color x:Key="TextSecondary">#7F8C8D</Color>
+
+            <!-- Button Style -->
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource AccentGreen}"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="Padding" Value="30,15"/>
+                <Setter Property="HeightRequest" Value="55"/>
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal"/>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource PrimaryGreen}"/>
+                                    <Setter Property="Scale" Value="1.02"/>
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <Style x:Key="SecondaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+                <Setter Property="TextColor" Value="{StaticResource AccentGreen}"/>
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="BorderColor" Value="{StaticResource AccentGreen}"/>
+                <Setter Property="BorderWidth" Value="2"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="Padding" Value="30,15"/>
+                <Setter Property="HeightRequest" Value="55"/>
+            </Style>
+
+            <!-- Card Frame Style -->
+            <Style x:Key="FeatureCard" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}"/>
+                <Setter Property="CornerRadius" Value="20"/>
+                <Setter Property="Padding" Value="25"/>
+                <Setter Property="Margin" Value="10"/>
+                <Setter Property="HasShadow" Value="True"/>
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal"/>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="1.03"/>
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- Navigation Bar -->
+            <Frame BackgroundColor="{StaticResource CardBackground}" 
+                   CornerRadius="0" 
+                   Padding="20,15"
+                   HasShadow="True"
+                   Margin="0">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="20">
+
+                    <!-- Logo -->
+                    <HorizontalStackLayout Grid.Column="0" Spacing="12" VerticalOptions="Center">
+                        <Frame BackgroundColor="{StaticResource AccentGreen}" 
+                               CornerRadius="25" 
+                               WidthRequest="50" 
+                               HeightRequest="50"
+                               HasShadow="False"
+                               Padding="0">
+                            <Label Text="🌾" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Frame>
+                        <VerticalStackLayout Spacing="0">
+                            <Label Text="AgriTrack" 
+                                   FontSize="22" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"/>
+                            <Label Text="Farm Registry Management" 
+                                   FontSize="10" 
+                                   TextColor="{StaticResource TextSecondary}"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <!-- Action Buttons -->
+                    <HorizontalStackLayout Grid.Column="2" Spacing="10" VerticalOptions="Center">
+                        <Button Text="Sign In" 
+                                Style="{StaticResource SecondaryButton}"
+                                HeightRequest="45"
+                                Padding="25,10"/>
+                        <Button Text="Get Started" 
+                                Style="{StaticResource PrimaryButton}"
+                                HeightRequest="45"
+                                Padding="25,10"/>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- Hero Section -->
+            <Grid Padding="40,60,40,80" RowSpacing="40">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Hero Content -->
+                <VerticalStackLayout Grid.Row="0" Spacing="25">
+                    <Label Text="Modern Farm Management" 
+                           FontSize="48" 
+                           FontAttributes="Bold" 
+                           TextColor="{StaticResource PrimaryGreen}"
+                           HorizontalTextAlignment="Center"
+                           LineHeight="1.2"/>
+
+                    <Label Text="Streamline your agricultural operations with our comprehensive farm registry system. Track livestock, crops, equipment, and more with ease." 
+                           FontSize="18" 
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center"
+                           LineHeight="1.6"
+                           Margin="0,0,0,10"/>
+
+                    <!-- CTA Buttons -->
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                        <Button Text="Start Free Trial" Style="{StaticResource PrimaryButton}"/>
+                        <Button Text="Watch Demo" Style="{StaticResource SecondaryButton}"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Stats -->
+                    <Grid ColumnDefinitions="*,*,*" 
+                          ColumnSpacing="20" 
+                          Margin="0,40,0,0"
+                          HorizontalOptions="Center">
+                        <VerticalStackLayout Grid.Column="0" Spacing="8">
+                            <Label Text="5000+" 
+                                   FontSize="36" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource AccentGreen}"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Active Farms" 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="8">
+                            <Label Text="99.9%" 
+                                   FontSize="36" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource AccentGreen}"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Uptime" 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2" Spacing="8">
+                            <Label Text="24/7" 
+                                   FontSize="36" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource AccentGreen}"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Support" 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Hero Image -->
+                <Frame Grid.Row="1" 
+                       BackgroundColor="{StaticResource AccentGreen}"
+                       CornerRadius="30"
+                       HeightRequest="350"
+                       Padding="0"
+                       HasShadow="True"
+                       Margin="20,0">
+                    <Grid>
+                        <Ellipse Fill="{StaticResource LightGreen}" 
+                                Opacity="0.2" 
+                                WidthRequest="300" 
+                                HeightRequest="300"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+                        <Ellipse Fill="{StaticResource LightGreen}" 
+                                Opacity="0.3" 
+                                WidthRequest="200" 
+                                HeightRequest="200"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+                        <Label Text="🌾" 
+                               FontSize="100" 
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Frame>
+            </Grid>
+
+            <!-- Features Section -->
+            <VerticalStackLayout Padding="40,0,40,80" Spacing="50">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Powerful Features" 
+                           FontSize="38" 
+                           FontAttributes="Bold" 
+                           TextColor="{StaticResource PrimaryGreen}"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Everything you need to manage your farm efficiently" 
+                           FontSize="16" 
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Feature Cards -->
+                <Grid RowDefinitions="Auto,Auto" 
+                      ColumnDefinitions="*,*,*" 
+                      RowSpacing="20" 
+                      ColumnSpacing="20">
+
+                    <!-- Card 1: Livestock Tracking -->
+                    <Frame Grid.Row="0" Grid.Column="0" Style="{StaticResource FeatureCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Frame BackgroundColor="{StaticResource LightGreen}" 
+                                   Opacity="0.3" 
+                                   CornerRadius="30" 
+                                   WidthRequest="60" 
+                                   HeightRequest="60"
+                                   Padding="0"
+                                   HasShadow="False">
+                                <Label Text="📊" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Label Text="Livestock Tracking" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"/>
+                            <Label Text="Monitor health, breeding cycles, and movement of all your livestock with detailed records and analytics." 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   LineHeight="1.5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Card 2: Crop Management -->
+                    <Frame Grid.Row="0" Grid.Column="1" Style="{StaticResource FeatureCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Frame BackgroundColor="{StaticResource LightGreen}" 
+                                   Opacity="0.3" 
+                                   CornerRadius="30" 
+                                   WidthRequest="60" 
+                                   HeightRequest="60"
+                                   Padding="0"
+                                   HasShadow="False">
+                                <Label Text="🌱" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Label Text="Crop Management" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"/>
+                            <Label Text="Plan planting schedules, track growth stages, and manage harvests with intelligent crop rotation suggestions." 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   LineHeight="1.5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Card 3: Equipment Registry -->
+                    <Frame Grid.Row="0" Grid.Column="2" Style="{StaticResource FeatureCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Frame BackgroundColor="{StaticResource LightGreen}" 
+                                   Opacity="0.3" 
+                                   CornerRadius="30" 
+                                   WidthRequest="60" 
+                                   HeightRequest="60"
+                                   Padding="0"
+                                   HasShadow="False">
+                                <Label Text="🚜" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Label Text="Equipment Registry" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"/>
+                            <Label Text="Track maintenance schedules, usage hours, and fuel consumption for all farm equipment and machinery." 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   LineHeight="1.5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Card 4: Financial Tracking -->
+                    <Frame Grid.Row="1" Grid.Column="0" Style="{StaticResource FeatureCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Frame BackgroundColor="{StaticResource LightGreen}" 
+                                   Opacity="0.3" 
+                                   CornerRadius="30" 
+                                   WidthRequest="60" 
+                                   HeightRequest="60"
+                                   Padding="0"
+                                   HasShadow="False">
+                                <Label Text="💰" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Label Text="Financial Tracking" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"/>
+                            <Label Text="Monitor expenses, income, and profitability with comprehensive financial reports and insights." 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   LineHeight="1.5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Card 5: Mobile Access -->
+                    <Frame Grid.Row="1" Grid.Column="1" Style="{StaticResource FeatureCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Frame BackgroundColor="{StaticResource LightGreen}" 
+                                   Opacity="0.3" 
+                                   CornerRadius="30" 
+                                   WidthRequest="60" 
+                                   HeightRequest="60"
+                                   Padding="0"
+                                   HasShadow="False">
+                                <Label Text="📱" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Label Text="Mobile Access" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"/>
+                            <Label Text="Access your farm data anywhere with our mobile app. Update records in the field in real-time." 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   LineHeight="1.5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Card 6: Analytics Dashboard -->
+                    <Frame Grid.Row="1" Grid.Column="2" Style="{StaticResource FeatureCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Frame BackgroundColor="{StaticResource LightGreen}" 
+                                   Opacity="0.3" 
+                                   CornerRadius="30" 
+                                   WidthRequest="60" 
+                                   HeightRequest="60"
+                                   Padding="0"
+                                   HasShadow="False">
+                                <Label Text="📈" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Label Text="Analytics Dashboard" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"/>
+                            <Label Text="Visualize your farm's performance with detailed analytics and customizable reporting tools." 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   LineHeight="1.5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- CTA Section -->
+            <Frame BackgroundColor="{StaticResource AccentGreen}" 
+                   CornerRadius="0" 
+                   Padding="60,60"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
+                    <Label Text="Ready to Transform Your Farm?" 
+                           FontSize="36" 
+                           FontAttributes="Bold" 
+                           TextColor="White"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Join thousands of farmers who trust AgriTrack for their farm management needs" 
+                           FontSize="16" 
+                           TextColor="White"
+                           Opacity="0.95"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,0,0,15"/>
+                    <Button Text="Get Started Today" 
+                            BackgroundColor="White"
+                            TextColor="{StaticResource PrimaryGreen}"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            Padding="40,18"
+                            HeightRequest="60"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Footer -->
+            <Frame BackgroundColor="{StaticResource PrimaryGreen}" 
+                   CornerRadius="0" 
+                   Padding="40,40"
+                   HasShadow="False">
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="30">
+
+                    <VerticalStackLayout Grid.Column="0" Spacing="12">
+                        <Label Text="AgriTrack" 
+                               FontSize="20" 
+                               FontAttributes="Bold" 
+                               TextColor="White"/>
+                        <Label Text="Modern farm management solutions for the digital age." 
+                               FontSize="13" 
+                               TextColor="White"
+                               Opacity="0.9"
+                               LineHeight="1.4"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="10">
+                        <Label Text="Product" 
+                               FontSize="16" 
+                               FontAttributes="Bold" 
+                               TextColor="White"
+                               Margin="0,0,0,5"/>
+                        <Label Text="Features" FontSize="13" TextColor="White" Opacity="0.85"/>
+                        <Label Text="Pricing" FontSize="13" TextColor="White" Opacity="0.85"/>
+                        <Label Text="Mobile App" FontSize="13" TextColor="White" Opacity="0.85"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="2" Spacing="10">
+                        <Label Text="Company" 
+                               FontSize="16" 
+                               FontAttributes="Bold" 
+                               TextColor="White"
+                               Margin="0,0,0,5"/>
+                        <Label Text="About Us" FontSize="13" TextColor="White" Opacity="0.85"/>
+                        <Label Text="Careers" FontSize="13" TextColor="White" Opacity="0.85"/>
+                        <Label Text="Contact" FontSize="13" TextColor="White" Opacity="0.85"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="3" Spacing="10">
+                        <Label Text="Support" 
+                               FontSize="16" 
+                               FontAttributes="Bold" 
+                               TextColor="White"
+                               Margin="0,0,0,5"/>
+                        <Label Text="Documentation" FontSize="13" TextColor="White" Opacity="0.85"/>
+                        <Label Text="Help Center" FontSize="13" TextColor="White" Opacity="0.85"/>
+                        <Label Text="Community" FontSize="13" TextColor="White" Opacity="0.85"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

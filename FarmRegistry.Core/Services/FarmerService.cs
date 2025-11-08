@@ -52,5 +52,23 @@ namespace FarmRegistry.Core.Services
             _context.Farmers.Add(farmer);
             await _context.SaveChangesAsync();
         }
+        // update a farmer's details
+        public async Task<bool> UpdateFarmerAsync(UpdateFarmerDto dto)
+        {
+            var existing = await _context.Farmers.FindAsync(dto.Id);
+            if (existing == null)
+                return false;
+
+            existing.FirstName = dto.FirstName;
+            existing.LastName = dto.LastName;
+            existing.NIN = dto.NIN;
+            existing.BVN = dto.BVN;
+            existing.Gender = dto.Gender;
+            existing.PhoneNumber = dto.PhoneNumber;
+
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
     }
 }

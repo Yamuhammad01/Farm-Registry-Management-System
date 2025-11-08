@@ -4,7 +4,7 @@
              xmlns:viewmodels="clr-namespace:FarmRegistry.Maui.ViewModels"
              x:Class="FarmRegistry.Maui.Pages.RegisterPage"
              x:DataType="viewmodels:RegisterViewModel"
-             Title="Register"
+             Title="Register a Farmer"
              BackgroundColor="#F5F7FA">
 
     <ContentPage.Resources>
@@ -32,7 +32,7 @@
                     FontSize="48"
                     HorizontalOptions="Center"/>
                 <Label 
-                    Text="Create Your Account"
+                    Text="Register a new farmer"
                     FontSize="28"
                     FontAttributes="Bold"
                     TextColor="{StaticResource TextPrimary}"
@@ -284,28 +284,6 @@
 
                 </VerticalStackLayout>
             </Border>
-
-            <!-- Footer Section -->
-            <HorizontalStackLayout 
-                Grid.Row="2"
-                HorizontalOptions="Center"
-                Spacing="8"
-                Margin="0,0,0,24">
-                <Label 
-                    Text="Already have an account?"
-                    FontSize="15"
-                    TextColor="{StaticResource TextSecondary}"/>
-                <Label 
-                    Text="Sign In"
-                    FontSize="15"
-                    TextColor="{StaticResource Primary}"
-                    FontAttributes="Bold"
-                    TextDecorations="Underline">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding NavigateToLoginCommand}"/>
-                    </Label.GestureRecognizers>
-                </Label>
-            </HorizontalStackLayout>
 
         </Grid>
     </ScrollView>

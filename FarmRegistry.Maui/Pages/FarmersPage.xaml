@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FarmRegistry.Maui.Pages.FarmersPage"
+             x:Name="FarmerssPage"
              xmlns:viewmodels="clr-namespace:FarmRegistry.Maui.ViewModels"
              Title="Farmers">
 
@@ -16,6 +17,7 @@
             <Color x:Key="TextPrimary">#111827</Color>
             <Color x:Key="TextSecondary">#6B7280</Color>
             <Color x:Key="HeaderBg">#F3F4F6</Color>
+            <Color x:Key="Success">#10B981</Color>
         </ResourceDictionary>
     </ContentPage.Resources>
 
@@ -86,7 +88,7 @@
                     <!-- Table Header -->
                     <Grid 
                         Grid.Row="0"
-                        ColumnDefinitions="1.5*,1.5*,1.2*,1.2*,0.8*,1.3*"
+                        ColumnDefinitions="1.5*,1.5*,1.2*,1.2*,0.8*,1.3*,Auto"
                         Padding="16,12"
                         BackgroundColor="{StaticResource HeaderBg}"
                         ColumnSpacing="8">
@@ -126,6 +128,12 @@
                             FontAttributes="Bold"
                             FontSize="13"
                             TextColor="{StaticResource TextSecondary}" />
+                        <Label 
+                            Grid.Column="6"
+                            Text="Actions"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
                     </Grid>
 
                     <!-- Collection View -->
@@ -161,12 +169,12 @@
                         <CollectionView.ItemTemplate>
                             <DataTemplate>
                                 <Grid 
-                                    ColumnDefinitions="1.5*,1.5*,1.2*,1.2*,0.8*,1.3*"
+                                    ColumnDefinitions="1.5*,1.5*,1.2*,1.2*,0.8*,1.3*,Auto"
                                     Padding="16,12"
                                     ColumnSpacing="8">
 
                                     <BoxView 
-                                        Grid.ColumnSpan="6"
+                                        Grid.ColumnSpan="7"
                                         HeightRequest="1"
                                         Color="{StaticResource Border}"
                                         VerticalOptions="End" />
@@ -213,6 +221,19 @@
                                         TextColor="{StaticResource TextPrimary}"
                                         VerticalOptions="Center"
                                         LineBreakMode="TailTruncation" />
+
+                                    <!-- Edit Button -->
+                                    <Button 
+                                        Grid.Column="6"
+                                        Text="Edit"
+                                        Command="{Binding BindingContext.EditFarmerCommand, Source={x:Reference FarmerssPage}}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="{StaticResource Success}"
+                                        TextColor="White"
+                                        FontSize="12"
+                                        CornerRadius="4"
+                                        Padding="12,6"
+                                        VerticalOptions="Center" />
                                 </Grid>
                             </DataTemplate>
                         </CollectionView.ItemTemplate>

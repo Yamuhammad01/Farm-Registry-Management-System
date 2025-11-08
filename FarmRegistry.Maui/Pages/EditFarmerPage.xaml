@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FarmRegistry.Maui.Pages.EditFarmerPage"
+             xmlns:viewmodels="clr-namespace:FarmRegistry.Maui.ViewModels"
+             Title="Edit Farmer">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Primary">#2563EB</Color>
+            <Color x:Key="Surface">#FFFFFF</Color>
+            <Color x:Key="Background">#F9FAFB</Color>
+            <Color x:Key="Border">#E5E7EB</Color>
+            <Color x:Key="TextPrimary">#111827</Color>
+            <Color x:Key="TextSecondary">#6B7280</Color>
+            <Color x:Key="Success">#10B981</Color>
+            <Color x:Key="Danger">#EF4444</Color>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid BackgroundColor="{StaticResource Background}">
+        <!-- Loading Overlay -->
+        <BoxView 
+            IsVisible="{Binding IsBusy}"
+            BackgroundColor="Black"
+            Opacity="0.3"
+            ZIndex="999" />
+
+        <ActivityIndicator 
+            IsVisible="{Binding IsBusy}" 
+            IsRunning="{Binding IsBusy}"
+            Color="{StaticResource Primary}"
+            WidthRequest="50"
+            HeightRequest="50"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            ZIndex="1000" />
+
+        <!-- Main Content -->
+        <Grid RowDefinitions="*,Auto" Padding="16">
+
+            <!-- Form Section -->
+            <ScrollView Grid.Row="0">
+                <Border 
+                    BackgroundColor="{StaticResource Surface}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1"
+                    Padding="20"
+                    StrokeShape="RoundRectangle 8">
+
+                    <VerticalStackLayout Spacing="20">
+
+                        <!-- Header -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label 
+                                Text="Edit Farmer Details"
+                                FontSize="24"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+                            <Label 
+                                Text="Update the farmer's information below"
+                                FontSize="14"
+                                TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+
+                        <!-- First Name -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label 
+                                Text="First Name"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+                            <Border 
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 6"
+                                BackgroundColor="White">
+                                <Entry 
+                                    Text="{Binding FirstName}"
+                                    Placeholder="Enter first name"
+                                    FontSize="14"
+                                    TextColor="{StaticResource TextPrimary}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Last Name -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label 
+                                Text="Last Name"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+                            <Border 
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 6"
+                                BackgroundColor="White">
+                                <Entry 
+                                    Text="{Binding LastName}"
+                                    Placeholder="Enter last name"
+                                    FontSize="14"
+                                    TextColor="{StaticResource TextPrimary}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- NIN -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label 
+                                Text="NIN"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+                            <Border 
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 6"
+                                BackgroundColor="White">
+                                <Entry 
+                                    Text="{Binding NIN}"
+                                    Placeholder="Enter NIN"
+                                    FontSize="14"
+                                    TextColor="{StaticResource TextPrimary}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- BVN -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label 
+                                Text="BVN"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+                            <Border 
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 6"
+                                BackgroundColor="White">
+                                <Entry 
+                                    Text="{Binding BVN}"
+                                    Placeholder="Enter BVN"
+                                    FontSize="14"
+                                    TextColor="{StaticResource TextPrimary}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Gender -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label 
+                                Text="Gender"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+                            <Border 
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 6"
+                                BackgroundColor="White">
+                                <Picker 
+                                    SelectedItem="{Binding Gender}"
+                                    FontSize="14"
+                                    TextColor="{StaticResource TextPrimary}">
+                                    <Picker.ItemsSource>
+                                        <x:Array Type="{x:Type x:String}">
+                                            <x:String>Male</x:String>
+                                            <x:String>Female</x:String>
+                                        </x:Array>
+                                    </Picker.ItemsSource>
+                                </Picker>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Phone Number -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label 
+                                Text="Phone Number"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+                            <Border 
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 6"
+                                BackgroundColor="White">
+                                <Entry 
+                                    Text="{Binding PhoneNumber}"
+                                    Placeholder="Enter phone number"
+                                    Keyboard="Telephone"
+                                    FontSize="14"
+                                    TextColor="{StaticResource TextPrimary}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+            </ScrollView>
+
+            <!-- Button Section -->
+            <Grid 
+                Grid.Row="1"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="12"
+                Margin="0,16,0,0">
+
+                <!-- Cancel Button -->
+                <Button 
+                    Grid.Column="0"
+                    Text="Cancel"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="{StaticResource Danger}"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Padding="0,14" />
+
+                <!-- Save Button -->
+                <Button 
+                    Grid.Column="1"
+                    Text="Save Changes"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Success}"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Padding="0,14" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

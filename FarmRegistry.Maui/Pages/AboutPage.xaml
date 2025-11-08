@@ -3,16 +3,538 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FarmRegistry.Maui.Pages.AboutPage"
              Title="AboutPage">
-    <VerticalStackLayout Spacing="10" Margin="10">
-        <HorizontalStackLayout Spacing="10">
-            <Image Source="dotnet_bot.png"
-                SemanticProperties.Description="The dot net bot waving hello!"
-                HeightRequest="64" />
-            <Label FontSize="22" FontAttributes="Bold" Text="{Binding Title}" VerticalOptions="End" />
-            <Label FontSize="22" Text="{Binding Version}" VerticalOptions="End" />
-        </HorizontalStackLayout>
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Colors -->
+            <Color x:Key="PrimaryGreen">#2D5016</Color>
+            <Color x:Key="AccentGreen">#6B8E23</Color>
+            <Color x:Key="LightGreen">#9ACD32</Color>
+            <Color x:Key="BackgroundLight">#F5F7FA</Color>
+            <Color x:Key="CardBackground">#FFFFFF</Color>
+            <Color x:Key="TextPrimary">#2C3E50</Color>
+            <Color x:Key="TextSecondary">#7F8C8D</Color>
 
-        <Label Text="{Binding Message}" />
-        <Button Text="Learn more..." Clicked="LearnMoreClicked" />
-    </VerticalStackLayout>
+            <!-- Card Style -->
+            <Style x:Key="InfoCard" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}"/>
+                <Setter Property="CornerRadius" Value="20"/>
+                <Setter Property="Padding" Value="30"/>
+                <Setter Property="Margin" Value="0,10"/>
+                <Setter Property="HasShadow" Value="True"/>
+            </Style>
+
+            <!-- Team Card Style -->
+            <Style x:Key="TeamCard" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}"/>
+                <Setter Property="CornerRadius" Value="20"/>
+                <Setter Property="Padding" Value="20"/>
+                <Setter Property="Margin" Value="10"/>
+                <Setter Property="HasShadow" Value="True"/>
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal"/>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="1.03"/>
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <!-- Button Style -->
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource AccentGreen}"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="Padding" Value="30,15"/>
+                <Setter Property="HeightRequest" Value="55"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- Header Section -->
+            <Frame BackgroundColor="{StaticResource AccentGreen}" 
+                   CornerRadius="0" 
+                   Padding="40,60,40,60"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
+                    <Frame BackgroundColor="White" 
+                           CornerRadius="50" 
+                           WidthRequest="100" 
+                           HeightRequest="100"
+                           HasShadow="False"
+                           Padding="0">
+                        <Label Text="🌾" FontSize="60" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Frame>
+
+                    <Label Text="About AgriTrack" 
+                           FontSize="42" 
+                           FontAttributes="Bold" 
+                           TextColor="White"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="Empowering farmers with modern technology since 2020" 
+                           FontSize="18" 
+                           TextColor="White"
+                           Opacity="0.95"
+                           HorizontalTextAlignment="Center"
+                           MaximumWidthRequest="600"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Our Story Section -->
+            <VerticalStackLayout Padding="40,60,40,40" Spacing="30">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Our Story" 
+                           FontSize="36" 
+                           FontAttributes="Bold" 
+                           TextColor="{StaticResource PrimaryGreen}"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Building the future of agriculture" 
+                           FontSize="16" 
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <Frame Style="{StaticResource InfoCard}">
+                    <VerticalStackLayout Spacing="20">
+                        <Label TextColor="{StaticResource TextPrimary}" FontSize="16" LineHeight="1.7">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="AgriTrack was born from a simple observation: farmers needed better tools to manage their operations in the digital age. Founded by a team of agricultural experts and software developers, we set out to create a solution that would bridge the gap between traditional farming practices and modern technology."/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                        <Label TextColor="{StaticResource TextPrimary}" FontSize="16" LineHeight="1.7">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Today, AgriTrack serves over 5,000 farms across multiple continents, helping farmers track livestock, manage crops, maintain equipment, and optimize their operations. Our platform combines ease of use with powerful features, making farm management accessible to operations of all sizes."/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Mission & Vision Section -->
+            <VerticalStackLayout Padding="40,0,40,60" Spacing="20">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+
+                    <!-- Mission Card -->
+                    <Frame Grid.Column="0" Style="{StaticResource InfoCard}">
+                        <VerticalStackLayout Spacing="20">
+                            <Frame BackgroundColor="{StaticResource LightGreen}" 
+                                   Opacity="0.3" 
+                                   CornerRadius="40" 
+                                   WidthRequest="80" 
+                                   HeightRequest="80"
+                                   Padding="0"
+                                   HasShadow="False">
+                                <Label Text="🎯" FontSize="40" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Text="Our Mission" 
+                                   FontSize="28" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"/>
+
+                            <Label Text="To empower farmers worldwide with intuitive, powerful tools that simplify farm management and improve productivity while promoting sustainable agricultural practices." 
+                                   FontSize="15" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   LineHeight="1.6"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Vision Card -->
+                    <Frame Grid.Column="1" Style="{StaticResource InfoCard}">
+                        <VerticalStackLayout Spacing="20">
+                            <Frame BackgroundColor="{StaticResource LightGreen}" 
+                                   Opacity="0.3" 
+                                   CornerRadius="40" 
+                                   WidthRequest="80" 
+                                   HeightRequest="80"
+                                   Padding="0"
+                                   HasShadow="False">
+                                <Label Text="🔭" FontSize="40" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Text="Our Vision" 
+                                   FontSize="28" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"/>
+
+                            <Label Text="To become the world's leading farm registry management platform, connecting farmers with the technology and insights they need to thrive in an ever-changing agricultural landscape." 
+                                   FontSize="15" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   LineHeight="1.6"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Core Values Section -->
+            <VerticalStackLayout Padding="40,0,40,60" Spacing="30">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Our Core Values" 
+                           FontSize="36" 
+                           FontAttributes="Bold" 
+                           TextColor="{StaticResource PrimaryGreen}"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="The principles that guide everything we do" 
+                           FontSize="16" 
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="20" RowSpacing="20">
+
+                    <!-- Innovation -->
+                    <Frame Grid.Column="0" Style="{StaticResource InfoCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="💡" FontSize="48" HorizontalOptions="Center"/>
+                            <Label Text="Innovation" 
+                                   FontSize="22" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Constantly evolving our platform with cutting-edge technology to meet farmers' needs." 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"
+                                   LineHeight="1.5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Sustainability -->
+                    <Frame Grid.Column="1" Style="{StaticResource InfoCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="🌍" FontSize="48" HorizontalOptions="Center"/>
+                            <Label Text="Sustainability" 
+                                   FontSize="22" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Promoting environmentally responsible farming practices for future generations." 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"
+                                   LineHeight="1.5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Community -->
+                    <Frame Grid.Column="2" Style="{StaticResource InfoCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="🤝" FontSize="48" HorizontalOptions="Center"/>
+                            <Label Text="Community" 
+                                   FontSize="22" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Building a supportive network where farmers can share knowledge and grow together." 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"
+                                   LineHeight="1.5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Leadership Team Section -->
+            <VerticalStackLayout Padding="40,0,40,60" Spacing="40">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Meet Our Team" 
+                           FontSize="36" 
+                           FontAttributes="Bold" 
+                           TextColor="{StaticResource PrimaryGreen}"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="The passionate people behind AgriTrack" 
+                           FontSize="16" 
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="20">
+
+                    <!-- Team Member 1 -->
+                    <Frame Grid.Column="0" Style="{StaticResource TeamCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Frame BackgroundColor="{StaticResource AccentGreen}" 
+                                   CornerRadius="50" 
+                                   WidthRequest="100" 
+                                   HeightRequest="100"
+                                   HasShadow="False"
+                                   Padding="0"
+                                   HorizontalOptions="Center">
+                                <Label Text="👨‍💼" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Text="John Anderson" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="CEO and Founder" 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource AccentGreen}"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="Former agricultural engineer with 15 years of farming experience." 
+                                   FontSize="13" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"
+                                   LineHeight="1.4"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Team Member 2 -->
+                    <Frame Grid.Column="1" Style="{StaticResource TeamCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Frame BackgroundColor="{StaticResource AccentGreen}" 
+                                   CornerRadius="50" 
+                                   WidthRequest="100" 
+                                   HeightRequest="100"
+                                   HasShadow="False"
+                                   Padding="0"
+                                   HorizontalOptions="Center">
+                                <Label Text="👩‍💻" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Text="Sarah Mitchell" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="CTO" 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource AccentGreen}"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="Software architect specializing in cloud-based agricultural solutions." 
+                                   FontSize="13" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"
+                                   LineHeight="1.4"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Team Member 3 -->
+                    <Frame Grid.Column="2" Style="{StaticResource TeamCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Frame BackgroundColor="{StaticResource AccentGreen}" 
+                                   CornerRadius="50" 
+                                   WidthRequest="100" 
+                                   HeightRequest="100"
+                                   HasShadow="False"
+                                   Padding="0"
+                                   HorizontalOptions="Center">
+                                <Label Text="👨‍🌾" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Text="Michael Chen" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="Head of Agriculture" 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource AccentGreen}"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="Agronomist with expertise in sustainable farming and crop optimization." 
+                                   FontSize="13" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"
+                                   LineHeight="1.4"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Team Member 4 -->
+                    <Frame Grid.Column="3" Style="{StaticResource TeamCard}">
+                        <VerticalStackLayout Spacing="15">
+                            <Frame BackgroundColor="{StaticResource AccentGreen}" 
+                                   CornerRadius="50" 
+                                   WidthRequest="100" 
+                                   HeightRequest="100"
+                                   HasShadow="False"
+                                   Padding="0"
+                                   HorizontalOptions="Center">
+                                <Label Text="👩‍💼" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Text="Emily Rodriguez" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource PrimaryGreen}"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="VP of Operations" 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource AccentGreen}"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="Operations expert ensuring smooth delivery and customer satisfaction." 
+                                   FontSize="13" 
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"
+                                   LineHeight="1.4"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Stats Section -->
+            <Frame BackgroundColor="{StaticResource PrimaryGreen}" 
+                   CornerRadius="0" 
+                   Padding="60,50"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="40">
+                    <Label Text="AgriTrack in Numbers" 
+                           FontSize="36" 
+                           FontAttributes="Bold" 
+                           TextColor="White"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="30">
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="10">
+                            <Label Text="5,000+" 
+                                   FontSize="42" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource LightGreen}"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Active Farms" 
+                                   FontSize="16" 
+                                   TextColor="White"
+                                   Opacity="0.9"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="10">
+                            <Label Text="50+" 
+                                   FontSize="42" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource LightGreen}"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Countries" 
+                                   FontSize="16" 
+                                   TextColor="White"
+                                   Opacity="0.9"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2" Spacing="10">
+                            <Label Text="1M+" 
+                                   FontSize="42" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource LightGreen}"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Livestock Tracked" 
+                                   FontSize="16" 
+                                   TextColor="White"
+                                   Opacity="0.9"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="3" Spacing="10">
+                            <Label Text="4.9/5" 
+                                   FontSize="42" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource LightGreen}"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="User Rating" 
+                                   FontSize="16" 
+                                   TextColor="White"
+                                   Opacity="0.9"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Contact CTA Section -->
+            <VerticalStackLayout Padding="40,80,40,80" Spacing="30">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Let's Work Together" 
+                           FontSize="36" 
+                           FontAttributes="Bold" 
+                           TextColor="{StaticResource PrimaryGreen}"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Have questions or want to learn more? We'd love to hear from you." 
+                           FontSize="16" 
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center"
+                           MaximumWidthRequest="600"/>
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                    <Button Text="Contact Us" 
+                            Style="{StaticResource PrimaryButton}"/>
+                    <Button Text="Schedule a Demo" 
+                            BackgroundColor="Transparent"
+                            TextColor="{StaticResource AccentGreen}"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            BorderColor="{StaticResource AccentGreen}"
+                            BorderWidth="2"
+                            CornerRadius="12"
+                            Padding="30,15"
+                            HeightRequest="55"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- Footer -->
+            <Frame BackgroundColor="{StaticResource CardBackground}" 
+                   CornerRadius="0" 
+                   Padding="40,30"
+                   HasShadow="True"
+                   Margin="0">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="© 2025 AgriTrack. All rights reserved." 
+                           FontSize="14" 
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center"/>
+                    <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                        <Label Text="Privacy Policy" 
+                               FontSize="13" 
+                               TextColor="{StaticResource AccentGreen}"
+                               TextDecorations="Underline"/>
+                        <Label Text="•" 
+                               FontSize="13" 
+                               TextColor="{StaticResource TextSecondary}"/>
+                        <Label Text="Terms of Service" 
+                               FontSize="13" 
+                               TextColor="{StaticResource AccentGreen}"
+                               TextDecorations="Underline"/>
+                        <Label Text="•" 
+                               FontSize="13" 
+                               TextColor="{StaticResource TextSecondary}"/>
+                        <Label Text="Support" 
+                               FontSize="13" 
+                               TextColor="{StaticResource AccentGreen}"
+                               TextDecorations="Underline"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

@@ -9,23 +9,14 @@
 
     <ShellContent
         Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-    
-    <FlyoutItem Title="User Management" Icon="users.png">
-        <Tab Title="Add User">
-            <ShellContent ContentTemplate="{DataTemplate pages:RegisterPage}" />
-        </Tab>
-    </FlyoutItem>
+        ContentTemplate="{DataTemplate pages:HomePage}"
+        Route="HomePage" />
     <FlyoutItem Title="Farmers Management" Icon="users.png">
         <Tab Title="Farmers">
             <ShellContent ContentTemplate="{DataTemplate pages:FarmersPage}" />
         </Tab>
         <Tab Title="Add Farmer">
             <ShellContent ContentTemplate="{DataTemplate pages:RegisterPage}" />
-        </Tab>
-        <Tab Title="Add Farmer">
-            <ShellContent ContentTemplate="{DataTemplate pages:FarmersPage}" />
         </Tab>
     </FlyoutItem>
 

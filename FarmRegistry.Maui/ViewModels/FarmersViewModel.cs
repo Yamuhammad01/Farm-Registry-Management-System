@@ -1,9 +1,12 @@
 ﻿using FarmRegistry.Core.DTOs;
 using FarmRegistry.Core.Services;
+using FarmRegistry.Maui.Pages;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -29,12 +32,16 @@ namespace FarmRegistry.Maui.ViewModels
         }
 
         public ICommand LoadFarmersCommand { get; }
+        public ICommand EditFarmerCommand { get; }
+
 
         public FarmersViewModel(FarmerService farmerService)
         {
             _farmerService = farmerService;
             LoadFarmersCommand = new Command(async () => await LoadFarmersAsync());
             _ = LoadFarmersAsync(); // auto-load on start
+            EditFarmerCommand = new Command<UpdateFarmerDto>(async (farmer) => await GoToEditPage(farmer));
+            _ = LoadFarmersAsync();
         }
 
         private async Task LoadFarmersAsync()
@@ -43,7 +50,7 @@ namespace FarmRegistry.Maui.ViewModels
 
             try
             {
-                IsBusy = true;
+                IsBusy = false;
                 Farmers.Clear();
                 var result = await _farmerService.GetAllAsync();
 
@@ -54,6 +61,28 @@ namespace FarmRegistry.Maui.ViewModels
             {
                 IsBusy = false;
             }
+        }
+        //go to edit page 
+        private async Task GoToEditPage(UpdateFarmerDto farmer)
+        {
+            // Navigate to Edit Page with selected farmer
+            await Shell.Current.GoToAsync(nameof(EditFarmerPage), true, new Dictionary<string, object>
+        {
+            { "Farmer", farmer }
+        });
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string propertyName = null) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
+        protected bool SetProperty<T>(ref T backingStore, T value, [CallerMemberName] string propertyName = "")
+        {
+            if (EqualityComparer<T>.Default.Equals(backingStore, value))
+                return false;
+            backingStore = value;
+            OnPropertyChanged(propertyName);
+            return true;
         }
     }
 }
