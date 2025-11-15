@@ -95,7 +95,7 @@
                             <Label Text="🌾" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center"/>
                         </Frame>
                         <VerticalStackLayout Spacing="0">
-                            <Label Text="AgriTrack" 
+                            <Label Text="Shinkafa nupe Agro" 
                                    FontSize="22" 
                                    FontAttributes="Bold" 
                                    TextColor="{StaticResource PrimaryGreen}"/>
@@ -105,17 +105,7 @@
                         </VerticalStackLayout>
                     </HorizontalStackLayout>
 
-                    <!-- Action Buttons -->
-                    <HorizontalStackLayout Grid.Column="2" Spacing="10" VerticalOptions="Center">
-                        <Button Text="Sign In" 
-                                Style="{StaticResource SecondaryButton}"
-                                HeightRequest="45"
-                                Padding="25,10"/>
-                        <Button Text="Get Started" 
-                                Style="{StaticResource PrimaryButton}"
-                                HeightRequest="45"
-                                Padding="25,10"/>
-                    </HorizontalStackLayout>
+             
                 </Grid>
             </Frame>
 
@@ -391,7 +381,7 @@
                            FontAttributes="Bold" 
                            TextColor="White"
                            HorizontalTextAlignment="Center"/>
-                    <Label Text="Join thousands of farmers who trust AgriTrack for their farm management needs" 
+                    <Label Text="Join thousands of farmers who trust Shinkafa Nupe Agro for their farm management needs" 
                            FontSize="16" 
                            TextColor="White"
                            Opacity="0.95"
@@ -416,7 +406,7 @@
                 <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="30">
 
                     <VerticalStackLayout Grid.Column="0" Spacing="12">
-                        <Label Text="AgriTrack" 
+                        <Label Text="Shinkafa Nupe Agro" 
                                FontSize="20" 
                                FontAttributes="Bold" 
                                TextColor="White"/>

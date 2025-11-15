@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FarmRegistry.Maui.Pages.AboutPage"
-             Title="AboutPage">
+             Title="About">
     
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -76,7 +76,7 @@
                         <Label Text="🌾" FontSize="60" HorizontalOptions="Center" VerticalOptions="Center"/>
                     </Frame>
 
-                    <Label Text="About AgriTrack" 
+                    <Label Text="About Shinkafa Nupe Agro" 
                            FontSize="42" 
                            FontAttributes="Bold" 
                            TextColor="White"
@@ -110,7 +110,7 @@
                         <Label TextColor="{StaticResource TextPrimary}" FontSize="16" LineHeight="1.7">
                             <Label.FormattedText>
                                 <FormattedString>
-                                    <Span Text="AgriTrack was born from a simple observation: farmers needed better tools to manage their operations in the digital age. Founded by a team of agricultural experts and software developers, we set out to create a solution that would bridge the gap between traditional farming practices and modern technology."/>
+                                    <Span Text="Shinkafa Nupe Agro was born from a simple observation: farmers needed better tools to manage their operations in the digital age. Founded by a team of agricultural experts and software developers, we set out to create a solution that would bridge the gap between traditional farming practices and modern technology."/>
                                 </FormattedString>
                             </Label.FormattedText>
                         </Label>
@@ -118,7 +118,7 @@
                         <Label TextColor="{StaticResource TextPrimary}" FontSize="16" LineHeight="1.7">
                             <Label.FormattedText>
                                 <FormattedString>
-                                    <Span Text="Today, AgriTrack serves over 5,000 farms across multiple continents, helping farmers track livestock, manage crops, maintain equipment, and optimize their operations. Our platform combines ease of use with powerful features, making farm management accessible to operations of all sizes."/>
+                                    <Span Text="Today, Shinkafa Nupe Agro serves over 5,000 farms across multiple continents, helping farmers track livestock, manage crops, maintain equipment, and optimize their operations. Our platform combines ease of use with powerful features, making farm management accessible to operations of all sizes."/>
                                 </FormattedString>
                             </Label.FormattedText>
                         </Label>
@@ -259,7 +259,7 @@
                            FontAttributes="Bold" 
                            TextColor="{StaticResource PrimaryGreen}"
                            HorizontalTextAlignment="Center"/>
-                    <Label Text="The passionate people behind AgriTrack" 
+                    <Label Text="The passionate people behind Shinkafa Nupe Agro" 
                            FontSize="16" 
                            TextColor="{StaticResource TextSecondary}"
                            HorizontalTextAlignment="Center"/>
@@ -277,10 +277,10 @@
                                    HasShadow="False"
                                    Padding="0"
                                    HorizontalOptions="Center">
-                                <Label Text="👨‍💼" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Label Text="" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center"/>
                             </Frame>
 
-                            <Label Text="John Anderson" 
+                            <Label Text="Alh. Idris Usman" 
                                    FontSize="20" 
                                    FontAttributes="Bold" 
                                    TextColor="{StaticResource PrimaryGreen}"
@@ -313,7 +313,7 @@
                                 <Label Text="👩‍💻" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center"/>
                             </Frame>
 
-                            <Label Text="Sarah Mitchell" 
+                            <Label Text="Mal. Muhammad" 
                                    FontSize="20" 
                                    FontAttributes="Bold" 
                                    TextColor="{StaticResource PrimaryGreen}"
@@ -343,10 +343,10 @@
                                    HasShadow="False"
                                    Padding="0"
                                    HorizontalOptions="Center">
-                                <Label Text="👨‍🌾" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Label Text="" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center"/>
                             </Frame>
 
-                            <Label Text="Michael Chen" 
+                            <Label Text="Musa Ndagi" 
                                    FontSize="20" 
                                    FontAttributes="Bold" 
                                    TextColor="{StaticResource PrimaryGreen}"
@@ -376,10 +376,10 @@
                                    HasShadow="False"
                                    Padding="0"
                                    HorizontalOptions="Center">
-                                <Label Text="👩‍💼" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Label Text="" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center"/>
                             </Frame>
 
-                            <Label Text="Emily Rodriguez" 
+                            <Label Text="Dr Salim Mustapha" 
                                    FontSize="20" 
                                    FontAttributes="Bold" 
                                    TextColor="{StaticResource PrimaryGreen}"
@@ -407,7 +407,7 @@
                    Padding="60,50"
                    HasShadow="False">
                 <VerticalStackLayout Spacing="40">
-                    <Label Text="AgriTrack in Numbers" 
+                    <Label Text="Shinkafa Nupe Agro in Numbers" 
                            FontSize="36" 
                            FontAttributes="Bold" 
                            TextColor="White"
@@ -508,7 +508,7 @@
                    HasShadow="True"
                    Margin="0">
                 <VerticalStackLayout Spacing="15">
-                    <Label Text="© 2025 AgriTrack. All rights reserved." 
+                    <Label Text="© 2025 Shinkafa Nupe Agro. All rights reserved." 
                            FontSize="14" 
                            TextColor="{StaticResource TextSecondary}"
                            HorizontalTextAlignment="Center"/>

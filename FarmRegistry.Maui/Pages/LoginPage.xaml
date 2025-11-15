@@ -53,7 +53,7 @@
                         </Frame>
 
                         <Label
-                            Text="AgriTrack"
+                            Text="Shinkafa Nupe Agro"
                             FontSize="36"
                             FontAttributes="Bold"
                             TextColor="White"
@@ -76,7 +76,7 @@
 
                         <VerticalStackLayout Spacing="20">
                             <Label
-                                Text="Welcome Back!"
+                                Text="Welcome Back"
                                 FontSize="24"
                                 FontAttributes="Bold"
                                 TextColor="#2D5016"

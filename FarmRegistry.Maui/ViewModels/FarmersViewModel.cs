@@ -1,4 +1,5 @@
-﻿using FarmRegistry.Core.DTOs;
+﻿using CommunityToolkit.Mvvm.Input;
+using FarmRegistry.Core.DTOs;
 using FarmRegistry.Core.Services;
 using FarmRegistry.Maui.Pages;
 using System;
@@ -19,6 +20,7 @@ namespace FarmRegistry.Maui.ViewModels
 
         public ObservableCollection<GetFarmerDto> Farmers { get; } = new();
 
+
         private bool _isBusy;
         public bool IsBusy
         {
@@ -32,7 +34,10 @@ namespace FarmRegistry.Maui.ViewModels
         }
 
         public ICommand LoadFarmersCommand { get; }
-        public ICommand EditFarmerCommand { get; }
+        // public ICommand EditFarmerCommand { get; }
+        // Use IAsyncRelayCommand instead of ICommand
+        public IAsyncRelayCommand<UpdateFarmerDto> EditFarmerCommand { get; }
+
 
 
         public FarmersViewModel(FarmerService farmerService)
@@ -40,7 +45,7 @@ namespace FarmRegistry.Maui.ViewModels
             _farmerService = farmerService;
             LoadFarmersCommand = new Command(async () => await LoadFarmersAsync());
             _ = LoadFarmersAsync(); // auto-load on start
-            EditFarmerCommand = new Command<UpdateFarmerDto>(async (farmer) => await GoToEditPage(farmer));
+            EditFarmerCommand = new AsyncRelayCommand<UpdateFarmerDto>(GoToEditPage);
             _ = LoadFarmersAsync();
         }
 
@@ -65,6 +70,8 @@ namespace FarmRegistry.Maui.ViewModels
         //go to edit page 
         private async Task GoToEditPage(UpdateFarmerDto farmer)
         {
+            if (farmer == null)
+                return;
             // Navigate to Edit Page with selected farmer
             await Shell.Current.GoToAsync(nameof(EditFarmerPage), true, new Dictionary<string, object>
         {

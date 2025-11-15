@@ -24,6 +24,7 @@ namespace FarmRegistry.Core.Services
             var farmer = await _context.Farmers
                 .Select(f => new GetFarmerDto
                 {
+                    Id = f.Id,
                     FirstName = f.FirstName,
                     LastName = f.LastName,
                     NIN = f.NIN,

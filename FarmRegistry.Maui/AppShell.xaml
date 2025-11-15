@@ -21,7 +21,9 @@
     </FlyoutItem>
 
     <ShellContent Title="Farmers" ContentTemplate="{DataTemplate pages:FarmersPage}" />
-    <ShellContent Title="AboutPage" ContentTemplate="{DataTemplate pages:AboutPage}" />
-    <ShellContent Title="AboutPage" ContentTemplate="{DataTemplate pages:FarmerInfoPage}" />
+    <ShellContent Title="Search Farmer" ContentTemplate="{DataTemplate pages:FarmerInfoPage}" />
+    <ShellContent Title="Edit Farmer" ContentTemplate="{DataTemplate pages:EditFarmerPage}" />
+    <ShellContent Title="About" ContentTemplate="{DataTemplate pages:AboutPage}" />
+   
 
 </Shell>
