@@ -27,8 +27,7 @@ namespace FarmRegistry.Core.Services
                     Id = f.Id,
                     FirstName = f.FirstName,
                     LastName = f.LastName,
-                    NIN = f.NIN,
-                    BVN = f.BVN,
+                    Email = f.Email,
                     Gender = f.Gender,
                     PhoneNumber = f.PhoneNumber
                 })
@@ -89,6 +88,30 @@ namespace FarmRegistry.Core.Services
             _context.Farmers.Add(farmer);
             await _context.SaveChangesAsync();
         }
+
+        // add a farm item 
+        public async Task AddFarmItemAsync(AddFarmItemDto request)
+        {
+            var farmerItems = new FarmItems
+            {
+               
+                Item = request.Item,
+                Brand = request.Brand,
+                Hectare = request.Hectare,
+                Description = request.Description,
+                CostGasoline  = request.CostGasoline,
+                Unit = request.Unit,
+                UnitCost = request.UnitCost,
+                CostSolar = request.CostSolar,
+                CostSolarPanel = request.CostSolarPanel,
+            };
+
+            _context.FarmItems.Add(farmerItems);
+            await _context.SaveChangesAsync();
+        }
+
+
+
         // update a farmer's details
         public async Task<bool> UpdateFarmerAsync(UpdateFarmerDto dto)
         {

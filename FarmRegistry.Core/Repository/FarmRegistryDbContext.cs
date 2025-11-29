@@ -12,5 +12,6 @@ namespace FarmRegistry.Core.Repository
     {
         public FarmRegistryDbContext(DbContextOptions<FarmRegistryDbContext> options) : base(options) { }
         public DbSet<Farmers> Farmers { get; set; }
+        public DbSet<FarmItems> FarmItems { get; set; }
     }
 }

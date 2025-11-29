@@ -107,7 +107,7 @@
                             TextColor="{StaticResource TextSecondary}" />
                         <Label 
                             Grid.Column="2"
-                            Text="NIN"
+                            Text="Email"
                             FontAttributes="Bold"
                             FontSize="13"
                             TextColor="{StaticResource TextSecondary}" />
@@ -196,18 +196,12 @@
                                         LineBreakMode="TailTruncation" />
                                     <Label 
                                         Grid.Column="2"
-                                        Text="{Binding NIN}"
+                                        Text="{Binding Email}"
                                         FontSize="14"
                                         TextColor="{StaticResource TextPrimary}"
                                         VerticalOptions="Center"
                                         LineBreakMode="TailTruncation" />
-                                    <Label 
-                                        Grid.Column="3"
-                                        Text="{Binding BVN}"
-                                        FontSize="14"
-                                        TextColor="{StaticResource TextPrimary}"
-                                        VerticalOptions="Center"
-                                        LineBreakMode="TailTruncation" />
+                                  
                                     <Label 
                                         Grid.Column="4"
                                         Text="{Binding Gender}"

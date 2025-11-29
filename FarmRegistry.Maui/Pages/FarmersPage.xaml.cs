@@ -68,8 +68,7 @@ public partial class FarmersPage : ContentPage
                     {
                         farmerToEdit.FirstName = dto.FirstName;
                         farmerToEdit.LastName = dto.LastName;
-                        farmerToEdit.NIN = dto.NIN;
-                        farmerToEdit.BVN = dto.BVN;
+                        farmerToEdit.Email = dto.
                         farmerToEdit.Gender = dto.Gender;
                         farmerToEdit.PhoneNumber = dto.PhoneNumber;
                         vm.Farmers[index] = farmerToEdit;
